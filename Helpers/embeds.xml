@@ -2,6 +2,7 @@
 ..\..\Blizzard_SharedXML\UI.xsd">
 	<Script file="API.lua"/>
 	<Script file="Color.lua"/>
+	<Script file="LEMNavigation.lua"/>
 	<Script file="LEMSettingsLoader.lua"/>
 	<Script file="Whirlwind.lua"/>
 </Ui>

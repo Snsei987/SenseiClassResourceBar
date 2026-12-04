@@ -6,6 +6,30 @@ local L = addonTable.L
 
 local LEMSettingsLoaderMixin = {}
 
+local function BuildLemNavigationOptions(settings, width)
+    local categories = {}
+    local seen = {}
+
+    for _, setting in ipairs(settings or {}) do
+        if setting.kind == LEM.SettingType.Collapsible then
+            local key = setting.id or setting.name
+            if key and not seen[key] then
+                seen[key] = true
+                local label = setting.name or key
+                categories[#categories + 1] = {
+                    name = label,
+                    groups = { key },
+                }
+            end
+        end
+    end
+
+    return {
+        width = width or 360,
+        categories = categories,
+    }
+end
+
 local function BuildLemSettings(bar, defaults)
     local config = bar:GetConfig()
 
@@ -812,6 +836,8 @@ local function BuildLemSettings(bar, defaults)
         return orderA < orderB
     end)
 
+    bar.lemNavigationOptions = BuildLemNavigationOptions(settings, 360)
+
     return settings
 end
 
@@ -917,6 +943,9 @@ function LEMSettingsLoaderMixin:LoadSettings()
     local frame = self.bar:GetFrame()
 
     LEM:AddFrameSettings(frame, BuildLemSettings(self.bar, self.defaults))
+    if self.bar.lemNavigationOptions then
+        LEM:SetFrameSettingsNavigation(frame, self.bar.lemNavigationOptions)
+    end
 
     local buttonSettings = {
         {

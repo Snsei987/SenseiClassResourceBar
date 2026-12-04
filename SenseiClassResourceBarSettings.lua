@@ -11,7 +11,7 @@ local function Register()
 		SenseiClassResourceBarDB["_Settings"] = {}
 	end
 
-	local rootCategory = SettingsLib:CreateRootCategory(addonName)
+	local rootCategory = SettingsLib:CreateRootCategory(addonName, nil, nil, nil, { canvas = true })
     addonTable.rootSettingsCategory = rootCategory
 
 	local categories = {

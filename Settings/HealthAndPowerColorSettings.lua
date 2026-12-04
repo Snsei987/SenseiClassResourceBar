@@ -156,11 +156,11 @@ addonTable.SettingsPanelInitializers[featureId] = function(category)
 		SenseiClassResourceBarDB["_Settings"]["PowerColors"] = {}
 	end
 
-    --local powerColorSection = SettingsLib:CreateExpandableSection(category, {
-    --    name = L["SETTINGS_HEADER_POWER_COLORS"],
-    --    expanded = true,
-    --    colorizeTitle = true,
-    --})
+    local powerColorSection = SettingsLib:CreateExpandableSection(category, {
+       name = L["SETTINGS_HEADER_POWER_COLORS"],
+       expanded = true,
+       colorizeTitle = true,
+    })
 
     SettingsLib:CreateColorOverrides(category, {
         entries = PowerData,
@@ -181,11 +181,11 @@ addonTable.SettingsPanelInitializers[featureId] = function(category)
         --parentSection = powerColorSection,
     })
 
-    --local healthColorSection = SettingsLib:CreateExpandableSection(category, {
-    --    name = L["SETTINGS_HEADER_HEALTH_COLOR"],
-    --    expanded = true,
-    --    colorizeTitle = true,
-    --})
+    local healthColorSection = SettingsLib:CreateExpandableSection(category, {
+       name = L["SETTINGS_HEADER_HEALTH_COLOR"],
+       expanded = true,
+       colorizeTitle = true,
+    })
 
     SettingsLib:CreateColorOverrides(category, {
         entries = HealthData,
