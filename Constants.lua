@@ -111,6 +111,7 @@ addonTable.availableCustomResources = {
     { text = L["ICICLES"], value = "ICICLES" },
     { text = L["WHIRLWIND"], value = "WHIRLWIND" },
     { text = L["SOUL_FRAGMENTS_VENGEANCE"], value = "SOUL_FRAGMENTS_VENGEANCE" },
+    { text = L["SOUL_FRAGMENTS_DDH"], value = "SOUL_FRAGMENTS" },
     { text = L["MAELSTROM_WEAPON"], value = "MAELSTROM_WEAPON" },
 }
 
