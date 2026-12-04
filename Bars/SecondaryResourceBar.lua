@@ -3,6 +3,8 @@ local _, addonTable = ...
 local LEM = addonTable.LEM or LibStub("LibEQOLEditMode-1.0")
 local L = addonTable.L
 
+local DEVOURER_SOUL_FRAGMENTS_SPELL_ID = 1245577 -- Soul Fragments (Devourer)
+
 local SecondaryResourceBarMixin = Mixin({}, addonTable.PowerBarMixin)
 
 function SecondaryResourceBarMixin:OnLoad()
@@ -115,9 +117,18 @@ function SecondaryResourceBarMixin:GetResourceValue(resource)
     end
 
     if resource == "SOUL_FRAGMENTS" then
-        local auraData = C_UnitAuras.GetPlayerAuraBySpellID(1225789) or C_UnitAuras.GetPlayerAuraBySpellID(1227702) -- Soul Fragments / Collapsing Star
+        local collapsingStar = C_UnitAuras.GetPlayerAuraBySpellID(1227702) -- Collapsing Star (inside Void Metamorphosis)
+        local auraData = C_UnitAuras.GetPlayerAuraBySpellID(1225789) or collapsingStar -- Soul Fragments / Collapsing Star
         local current = auraData and auraData.applications or 0
-        local max = C_SpellBook.IsSpellKnown(1247534) and 35 or 50 -- Soul Glutton
+        local inVoidMeta = C_UnitAuras.GetPlayerAuraBySpellID(1217607) ~= nil or collapsingStar ~= nil -- Void Metamorphosis
+
+        -- Inside Void Metamorphosis the Soul Fragment cap is fixed at 40 (else Soul Glutton: 35, otherwise 50)
+        local max
+        if inVoidMeta then
+            max = GetCollapsingStarCost()
+        else
+            max = C_Spell.GetSpellMaxCumulativeAuraApplications(Constants.UnitPowerSpellIDs.DARK_HEART_SPELL_ID);
+        end
 
         -- For performance, only update the foreground when current is below 1, this happens when switching in/out of Void Metamorphosis
         if current <= 1 then
