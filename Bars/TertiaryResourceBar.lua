@@ -19,9 +19,7 @@ function TertiaryResourceBarMixin:GetResource()
         ["DEATHKNIGHT"] = nil,
         ["DEMONHUNTER"] = nil,
         ["DRUID"]       = nil,
-        ["EVOKER"]      = {
-            [1473] = "EBON_MIGHT", -- Augmentation
-        },
+        ["EVOKER"]      = nil,
         ["HUNTER"]      = nil,
         ["MAGE"]        = nil,
         ["MONK"]        = nil,
@@ -98,15 +96,15 @@ addonTable.RegisteredBar.TertiaryResourceBar = {
         tickColor = {r = 0, g = 0, b = 0, a = 1},
         tickThickness = 1,
     },
-    allowEditPredicate = function()
-        local spec = C_SpecializationInfo.GetSpecialization()
-        local specID = C_SpecializationInfo.GetSpecializationInfo(spec)
-        return specID == 1473 -- Augmentation
-            or specID == 64   -- Frost Mage
-    end,
+    -- allowEditPredicate = function()
+    --     local spec = C_SpecializationInfo.GetSpecialization()
+    --     local specID = C_SpecializationInfo.GetSpecializationInfo(spec)
+    --     return specID == 1473 -- Augmentation
+    -- end,
     loadPredicate = function()
-        local playerClass = select(2, UnitClass("player"))
-        return playerClass == "EVOKER" or playerClass == "MAGE"
+        return false
+        -- local playerClass = select(2, UnitClass("player"))
+        -- return playerClass == "EVOKER"
     end,
     lemSettings = function(bar, defaults)
         local dbName = bar:GetConfig().dbName
