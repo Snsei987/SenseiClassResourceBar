@@ -173,7 +173,7 @@ function HealthBarMixin:UpdateDisplay(layoutName, force)
 
     self._currentAbsorb = UnitGetTotalAbsorbs("player") or 0
     if self.AbsorbBar:IsShown() then
-        self.AbsorbBar:SetMinMaxValues(0, self._max or self:GetResourceValue(), data.smoothProgress and Enum.StatusBarInterpolation.ExponentialEaseOut or nil)
+        self.AbsorbBar:SetMinMaxValues(0, self._max or self:GetResourceValue() or 1, data.smoothProgress and Enum.StatusBarInterpolation.ExponentialEaseOut or nil)
 
         if LEM:IsInEditMode() then
             self.AbsorbBar:SetValue(UnitHealthMax("player") * 0.15)
@@ -184,7 +184,7 @@ function HealthBarMixin:UpdateDisplay(layoutName, force)
 
     self._currentHealAbsorb = UnitGetTotalHealAbsorbs("player") or 0
     if self.HealAbsorbBar:IsShown() then
-        self.HealAbsorbBar:SetMinMaxValues(0, self._max or self:GetResourceValue(), data.smoothProgress and Enum.StatusBarInterpolation.ExponentialEaseOut or nil)
+        self.HealAbsorbBar:SetMinMaxValues(0, self._max or self:GetResourceValue() or 1, data.smoothProgress and Enum.StatusBarInterpolation.ExponentialEaseOut or nil)
 
         if LEM:IsInEditMode() then
             self.HealAbsorbBar:SetValue(UnitHealthMax("player") * 0.15)
