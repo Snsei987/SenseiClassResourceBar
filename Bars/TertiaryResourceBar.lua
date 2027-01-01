@@ -26,9 +26,7 @@ function TertiaryResourceBarMixin:GetResource()
         ["DEATHKNIGHT"] = nil,
         ["DEMONHUNTER"] = nil,
         ["DRUID"]       = nil,
-        ["EVOKER"]      = {
-            [1473] = "EBON_MIGHT", -- Augmentation
-        },
+        ["EVOKER"]      = nil,
         ["HUNTER"]      = nil,
         ["MAGE"]        = nil,
         ["MONK"]        = nil,
